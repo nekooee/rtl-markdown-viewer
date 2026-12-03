@@ -203,12 +203,23 @@ if (Test-Path $builtDll) { Copy-Item $builtDll $Release -Force }
 # latest.json for GitHub Releases updater endpoint
 $conf = Get-Content -Raw -Encoding UTF8 (Join-Path $SrcTauri "tauri.conf.json") | ConvertFrom-Json
 $version = [string]$conf.version
-$setup = Get-ChildItem $Release -Filter "*-setup.exe" | Select-Object -First 1
-$sigFile = Get-ChildItem $Release -Filter "*.sig" | Where-Object { $_.Name -like "*setup.exe.sig" -or $_.Name -like "*.nsis.zip.sig" } | Select-Object -First 1
-if (-not $sigFile) {
-  $sigFile = Get-ChildItem $Release -Filter "*.sig" | Select-Object -First 1
+$setup = Get-ChildItem $Release -Filter "*-setup.exe" |
+  Where-Object { $_.Name -like "*_${version}_*" } |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 1
+if (-not $setup) {
+  $setup = Get-ChildItem $Release -Filter "*-setup.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 }
-$zip = Get-ChildItem $Release -Filter "*.nsis.zip" | Select-Object -First 1
+$sigFile = Get-ChildItem $Release -Filter "*.sig" | Where-Object {
+  $_.Name -eq ($setup.Name + ".sig") -or $_.Name -like "*_${version}_*setup.exe.sig" -or $_.Name -like "*_${version}_*.nsis.zip.sig"
+} | Select-Object -First 1
+if (-not $sigFile) {
+  $sigFile = Get-ChildItem $Release -Filter "*.sig" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+}
+$zip = Get-ChildItem $Release -Filter "*.nsis.zip" |
+  Where-Object { $_.Name -like "*_${version}_*" } |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 1
 $updateAsset = if ($zip) { $zip } else { $setup }
 if ($updateAsset -and $sigFile) {
   $signature = (Get-Content -Raw -Encoding UTF8 $sigFile.FullName).Trim()

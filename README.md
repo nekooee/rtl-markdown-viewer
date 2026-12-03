@@ -28,7 +28,7 @@
 
 - Live Markdown preview with RTL layout (Persian & Arabic)
 - Open / Save / Save As for `.md` and `.markdown`
-- Windows file association (Open with / double-click)
+- Windows file association: installer sets `.md` / `.markdown` to open with this app by default
 - Offline Mermaid diagrams
 - English menus (File / Help) — clear for Persian and Arabic users
 - Soft update check: only if GitHub is reachable; fails fast when offline; snooze until a newer version
@@ -39,7 +39,7 @@
 Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)  
 Web preview: [markdown.bitneshan.com](https://markdown.bitneshan.com)
 
-Latest installer: [v0.1.0](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.0)
+Latest installer: [v0.1.1](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.1)
 
 ## Build on Windows
 

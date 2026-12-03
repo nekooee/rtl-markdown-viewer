@@ -1,10 +1,14 @@
 [package]
 name = "rtl-markdown-viewer"
 version = "0.1.0"
-description = "RTL Markdown viewer and editor for Windows"
+description = "Open-source RTL Markdown viewer and editor for Windows — Persian (Farsi) and Arabic friendly"
 authors = ["bitneshan <bitneshan@gmail.com>", "nekooee <nekooee@gmail.com>"]
 edition = "2021"
 license = "MIT"
+keywords = ["markdown", "rtl", "persian", "arabic", "tauri"]
+categories = ["gui", "text-editors"]
+repository = "https://github.com/nekooee/rtl-markdown-viewer"
+homepage = "https://markdown.bitneshan.com"
 
 [lib]
 name = "rtl_markdown_viewer_lib"

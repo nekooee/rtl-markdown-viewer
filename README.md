@@ -16,6 +16,11 @@
 
 **Keywords:** markdown viewer, markdown editor, RTL, right-to-left, Persian, Farsi, Arabic, Windows desktop, Tauri, Rust, offline, Vazirmatn, Mermaid, live preview, open source, NSIS installer.
 
+### Screenshot
+<div dir="rtl">
+  <img src="assets/screenshot.png" alt="RTL Markdown Viewer — live preview and editor">
+</div>
+
 ### پشتیبانی از برنامه
 حمایت شما باعث تداوم این پروژه و بروزرسانی مداوم آن خواهد شد 💝  
 [پرداخت](https://www.coffeete.ir/nekooee)

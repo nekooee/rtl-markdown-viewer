@@ -1,0 +1,25 @@
+node_modules/
+ui/
+release/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
+.tauri/
+vendor/mermaid.min.js
+vendor/vazirmatn/
+*.exe
+*.msi
+*.nsis.zip
+*.sig
+*.key
+.env
+.idea/
+.vscode/
+
+# Machine-local notes / paths (never publish)
+TOOLCHAIN.md
+build.local.ps1
+*.local.ps1
+tauri-keys/

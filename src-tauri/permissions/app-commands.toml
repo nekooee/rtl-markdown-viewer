@@ -1,0 +1,49 @@
+[[permission]]
+identifier = "allow-take-startup-path"
+description = "Allow reading the startup markdown path"
+commands.allow = ["take_startup_path"]
+
+[[permission]]
+identifier = "allow-get-current-path"
+description = "Allow reading the current file path"
+commands.allow = ["get_current_path"]
+
+[[permission]]
+identifier = "allow-set-current-path"
+description = "Allow updating the current file path"
+commands.allow = ["set_current_path"]
+
+[[permission]]
+identifier = "allow-read-text-file"
+description = "Allow reading text files from disk"
+commands.allow = ["read_text_file"]
+
+[[permission]]
+identifier = "allow-write-text-file"
+description = "Allow writing text files to disk"
+commands.allow = ["write_text_file"]
+
+[[permission]]
+identifier = "allow-set-window-title"
+description = "Allow setting the window title"
+commands.allow = ["set_window_title"]
+
+[[permission]]
+identifier = "allow-pick-markdown-open"
+description = "Allow opening a markdown file dialog"
+commands.allow = ["pick_markdown_open"]
+
+[[permission]]
+identifier = "allow-pick-markdown-save"
+description = "Allow saving a markdown file dialog"
+commands.allow = ["pick_markdown_save"]
+
+[[permission]]
+identifier = "allow-ask-discard"
+description = "Allow discard confirmation dialog"
+commands.allow = ["ask_discard"]
+
+[[permission]]
+identifier = "allow-show-error"
+description = "Allow showing error dialogs"
+commands.allow = ["show_error"]

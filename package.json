@@ -1,0 +1,23 @@
+{
+  "name": "rtl-markdown-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RTL Markdown viewer and editor for Windows",
+  "authors": [
+    "bitneshan <bitneshan@gmail.com>",
+    "nekooee <nekooee@gmail.com>"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1 -Dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0"
+  }
+}

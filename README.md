@@ -36,6 +36,7 @@
 - Windows file association: installer sets `.md` / `.markdown` to open with this app by default
 - Offline Mermaid diagrams
 - English menus (File / Help) — clear for Persian and Arabic users
+- RTL / LTR direction switch (default RTL; remembered next launch)
 - Soft update check: only if GitHub is reachable; fails fast when offline; snooze until a newer version
 - Help → Check for Updates (manual)
 
@@ -43,7 +44,7 @@
 
 Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)
 
-Latest installer: [v0.1.2](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.2)
+Latest installer: [v0.1.3](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.3)
 
 ## Build on Windows
 

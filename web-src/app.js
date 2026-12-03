@@ -11,12 +11,74 @@
   const replaceFromClipboard = document.getElementById('replaceFromClipboard');
   const undoBtn = document.getElementById('undoBtn');
   const redoBtn = document.getElementById('redoBtn');
+  const dirRtlBtn = document.getElementById('dirRtlBtn');
+  const dirLtrBtn = document.getElementById('dirLtrBtn');
 
   const SPLIT_KEY = 'markdown-viewer-split';
   const HIDDEN_KEY = 'markdown-viewer-hidden';
+  const DIR_KEY = 'markdown-viewer-dir';
   const DEFAULT_SPLIT = 50;
+  const isDesktopApp = !!(window.__TAURI__ && window.__TAURI__.core);
   let splitPct = DEFAULT_SPLIT;
   let hidden = '';
+  let textDir = 'rtl';
+
+  function readCookie(name) {
+    const parts = String(document.cookie || '').split(';');
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i].trim();
+      if (p.indexOf(name + '=') === 0) {
+        return decodeURIComponent(p.slice(name.length + 1));
+      }
+    }
+    return '';
+  }
+
+  function writeCookie(name, value) {
+    document.cookie =
+      name +
+      '=' +
+      encodeURIComponent(value) +
+      '; path=/; max-age=31536000; SameSite=Lax';
+  }
+
+  function loadTextDir() {
+    if (isDesktopApp) {
+      const saved = localStorage.getItem(DIR_KEY);
+      return saved === 'ltr' ? 'ltr' : 'rtl';
+    }
+    const cookieVal = readCookie(DIR_KEY);
+    if (cookieVal === 'ltr' || cookieVal === 'rtl') return cookieVal;
+    const saved = localStorage.getItem(DIR_KEY);
+    return saved === 'ltr' ? 'ltr' : 'rtl';
+  }
+
+  function saveTextDir(dir) {
+    if (isDesktopApp) {
+      localStorage.setItem(DIR_KEY, dir);
+      return;
+    }
+    writeCookie(DIR_KEY, dir);
+  }
+
+  function applyTextDir() {
+    const ltr = textDir === 'ltr';
+    document.documentElement.setAttribute('dir', textDir);
+    document.documentElement.setAttribute('lang', ltr ? 'en' : 'fa');
+    app.classList.toggle('is-ltr', ltr);
+    app.classList.toggle('is-rtl', !ltr);
+    if (dirRtlBtn) {
+      dirRtlBtn.classList.toggle('is-active', !ltr);
+      dirRtlBtn.setAttribute('aria-pressed', ltr ? 'false' : 'true');
+    }
+    if (dirLtrBtn) {
+      dirLtrBtn.classList.toggle('is-active', ltr);
+      dirLtrBtn.setAttribute('aria-pressed', ltr ? 'true' : 'false');
+    }
+  }
+
+  textDir = loadTextDir();
+  applyTextDir();
 
   function applyLayout() {
     app.classList.toggle('hide-left', hidden === 'left');
@@ -137,7 +199,7 @@
     const source = rawCode.replace(/\n$/, '');
     return (
       '<div class="mermaid-box" data-code-index="' + index + '" dir="ltr">' +
-        '<div class="code-box-bar" dir="rtl">' +
+        '<div class="code-box-bar" dir="' + textDir + '">' +
           '<span class="code-box-lang">mermaid</span>' +
           copyButtonHtml() +
         '</div>' +
@@ -154,21 +216,25 @@
 
     const st = getCodeBoxState(index);
     const classes = ['code-box'];
-    if (st.flip) classes.push('is-flip-arrows');
+    if (st.flip && textDir !== 'ltr') classes.push('is-flip-arrows');
     if (st.iransans) classes.push('is-iransans');
     if (st.rtl) classes.push('is-rtl');
     const label = (lang || '').trim();
     const langHtml = label
       ? '<span class="code-box-lang">' + escapeHtml(label) + '</span>'
       : '<span class="code-box-lang"></span>';
+    const flipOpt =
+      textDir === 'ltr'
+        ? ''
+        : '<label class="code-box-opt">' +
+          '<input type="checkbox" class="code-opt-flip"' + (st.flip ? ' checked' : '') + '>' +
+          '<span>Flip arrows</span>' +
+          '</label>';
     return (
       '<div class="' + classes.join(' ') + '" data-code-index="' + index + '">' +
-        '<div class="code-box-bar" dir="rtl">' +
+        '<div class="code-box-bar" dir="' + textDir + '">' +
           langHtml +
-          '<label class="code-box-opt">' +
-            '<input type="checkbox" class="code-opt-flip"' + (st.flip ? ' checked' : '') + '>' +
-            '<span>Flip arrows</span>' +
-          '</label>' +
+          flipOpt +
           '<label class="code-box-opt">' +
             '<input type="checkbox" class="code-opt-iransans"' + (st.iransans ? ' checked' : '') + '>' +
             '<span>Vazirmatn</span>' +
@@ -366,7 +432,8 @@
     // restore inline code
     s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codes[+i]);
 
-    // LTR first (arrows join English chains), then flip only leftover RTL arrows
+    // RTL helpers only when the viewer is in RTL mode
+    if (textDir === 'ltr') return s;
     return flipArrowsOutsideLtr(wrapLtr(s));
   }
 
@@ -733,6 +800,26 @@
     preview.innerHTML = markdown(editor.value);
     localStorage.setItem('offline-markdown-content', editor.value);
     scheduleMermaid();
+  }
+
+  function setTextDir(dir) {
+    if (dir !== 'rtl' && dir !== 'ltr') return;
+    if (textDir === dir) return;
+    textDir = dir;
+    saveTextDir(textDir);
+    applyTextDir();
+    render();
+  }
+
+  if (dirRtlBtn) {
+    dirRtlBtn.addEventListener('click', function () {
+      setTextDir('rtl');
+    });
+  }
+  if (dirLtrBtn) {
+    dirLtrBtn.addEventListener('click', function () {
+      setTextDir('ltr');
+    });
   }
 
   preview.addEventListener('change', function (e) {

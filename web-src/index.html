@@ -7,13 +7,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
-<div class="app" id="app">
+<div class="app is-rtl" id="app">
   <header class="toolbar">
     <div class="toolbar-title">Markdown Viewer</div>
+    <div class="dir-switch" role="group" aria-label="Text direction">
+      <button type="button" class="dir-btn is-active" id="dirRtlBtn" data-dir="rtl" title="Right to left" aria-pressed="true">RTL</button>
+      <button type="button" class="dir-btn" id="dirLtrBtn" data-dir="ltr" title="Left to right" aria-pressed="false">LTR</button>
+    </div>
     <div class="toolbar-actions">
       <button type="button" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

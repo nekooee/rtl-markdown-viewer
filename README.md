@@ -4,7 +4,7 @@
 
 **نمایشگر و ویرایشگر مارک‌داون راست‌به‌چپ (RTL) برای ویندوز** — مناسب متن فارسی (فارسی / Farsi) و عربی، پیش‌نمایش زنده، باز کردن فایل‌های `.md` و `.markdown`، کاملاً آفلاین، با فونت **وزیرمتن (Vazirmatn)** و پشتیبانی از نمودارهای Mermaid.
 
-**عارض ومحرر ماركداون من اليمين لليسار لنظام ويندوز** — مناسب للنصوص العربية والفارسية، معاينة مباشرة، فتح ملفات `.md`، يعمل دون اتصال، بخط **وزيرمتن**، مع دعم مخططات Mermaid.
+هذا برنامج مفتوح المصدر لعرض وتحرير ملفات الماركداون على نظام ويندوز، مُصمَّم خصيصاً للنصوص من اليمين إلى اليسار (RTL). يتيح كتابة وقراءة المحتوى بالعربية والفارسية بسهولة، مع معاينة فورية أثناء الكتابة، والعمل دون الحاجة إلى اتصال بالإنترنت، وخط وزيرمتن، ودعم مخططات Mermaid، وتحديثات اختيارية من GitHub.
 
 </div>
 
@@ -58,11 +58,8 @@ Outputs: `desktop\release\` (installer, `.sig`, `latest.json`).
 
 `markdown` · `markdown-viewer` · `markdown-editor` · `rtl` · `right-to-left` · `persian` · `farsi` · `arabic` · `windows` · `desktop-app` · `tauri` · `rust` · `open-source` · `offline` · `vazirmatn` · `mermaid` · `live-preview` · `viewer` · `editor` · `nsis`
 
-## Authors
-
-- bitneshan — bitneshan@gmail.com
-- nekooee — nekooee@gmail.com
-
 ## License
 
-MIT — free to use, share, and modify.
+Creative Commons Attribution-NonCommercial 4.0 International (**CC BY-NC 4.0**) — same as [PersianCalendarAndNetSpeed](https://github.com/nekooee/PersianCalendarAndNetSpeed).
+
+See [LICENSE](LICENSE) and https://creativecommons.org/licenses/by-nc/4.0/

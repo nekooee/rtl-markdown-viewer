@@ -8,7 +8,6 @@ license-file = "LICENSE"
 keywords = ["markdown", "rtl", "persian", "arabic", "tauri"]
 categories = ["gui", "text-editors"]
 repository = "https://github.com/nekooee/rtl-markdown-viewer"
-homepage = "https://markdown.bitneshan.com"
 
 [lib]
 name = "rtl_markdown_viewer_lib"

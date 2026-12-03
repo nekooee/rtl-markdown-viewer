@@ -18,7 +18,7 @@
   }
 
   function updateTitle() {
-    const name = currentPath ? fileNameFromPath(currentPath) : 'بدون عنوان';
+    const name = currentPath ? fileNameFromPath(currentPath) : 'Untitled';
     const mark = dirty ? ' •' : '';
     const label = name + mark;
     if (titleEl) titleEl.textContent = label;
@@ -57,7 +57,7 @@
       if (!path) return;
       await openPath(path);
     } catch (err) {
-      await invoke('show_error', { title: 'خطا در باز کردن', message: String(err) });
+      await invoke('show_error', { title: 'Open failed', message: String(err) });
     }
   }
 
@@ -78,7 +78,7 @@
       if (!path) return;
       await saveToPath(path);
     } catch (err) {
-      await invoke('show_error', { title: 'خطا در ذخیره', message: String(err) });
+      await invoke('show_error', { title: 'Save failed', message: String(err) });
     }
   }
 
@@ -87,7 +87,7 @@
     try {
       await saveToPath(currentPath);
     } catch (err) {
-      await invoke('show_error', { title: 'خطا در ذخیره', message: String(err) });
+      await invoke('show_error', { title: 'Save failed', message: String(err) });
     }
   }
 
@@ -111,8 +111,8 @@
     '<path d="M5.2 2.5v3.4h5.2V2.5M5.2 9.2h5.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>' +
     '</svg>';
 
-  const openBtn = makeButton('desktopOpen', 'باز کردن فایل (Ctrl+O)', openSvg);
-  const saveBtn = makeButton('desktopSave', 'ذخیره (Ctrl+S)', saveSvg);
+  const openBtn = makeButton('desktopOpen', 'Open (Ctrl+O)', openSvg);
+  const saveBtn = makeButton('desktopSave', 'Save (Ctrl+S)', saveSvg);
   actions.insertBefore(saveBtn, actions.firstChild);
   actions.insertBefore(openBtn, actions.firstChild);
   openBtn.addEventListener('click', function () { openFile(); });
@@ -132,6 +132,16 @@
       else saveFile();
     }
   });
+
+  // Native English menus (File / Help) → same handlers
+  try {
+    var listen = window.__TAURI__.event && window.__TAURI__.event.listen;
+    if (typeof listen === 'function') {
+      listen('menu-open', function () { openFile(); });
+      listen('menu-save', function () { saveFile(); });
+      listen('menu-save-as', function () { saveFileAs(); });
+    }
+  } catch (_e) {}
 
   invoke('take_startup_path')
     .then(function (path) {

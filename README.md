@@ -43,7 +43,7 @@
 
 Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)
 
-Latest installer: [v0.1.1](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.1)
+Latest installer: [v0.1.2](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.2)
 
 ## Build on Windows
 

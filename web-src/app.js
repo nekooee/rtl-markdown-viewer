@@ -26,8 +26,8 @@
     toggleRight.classList.toggle('is-active', hidden === 'right');
     toggleLeft.setAttribute('aria-pressed', hidden === 'left' ? 'true' : 'false');
     toggleRight.setAttribute('aria-pressed', hidden === 'right' ? 'true' : 'false');
-    toggleLeft.title = hidden === 'left' ? 'نمایش ستون چپ' : 'مخفی کردن ستون چپ';
-    toggleRight.title = hidden === 'right' ? 'نمایش ستون راست' : 'مخفی کردن ستون راست';
+    toggleLeft.title = hidden === 'left' ? 'Show left pane' : 'Hide left pane';
+    toggleRight.title = hidden === 'right' ? 'Show right pane' : 'Hide right pane';
     toggleLeft.setAttribute('aria-label', toggleLeft.title);
     toggleRight.setAttribute('aria-label', toggleRight.title);
   }
@@ -119,12 +119,12 @@
 
   function copyButtonHtml() {
     return (
-      '<button type="button" class="code-copy" title="کپی کد" aria-label="کپی کد">' +
+      '<button type="button" class="code-copy" title="Copy code" aria-label="Copy code">' +
         '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
           '<rect x="5.5" y="4.5" width="7" height="9" rx="1.2" stroke="currentColor" stroke-width="1.35"/>' +
           '<path d="M3.5 11.5V3.7A1.2 1.2 0 0 1 4.7 2.5h6.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>' +
         '</svg>' +
-        '<span class="code-copy-label">کپی</span>' +
+        '<span class="code-copy-label">Copy</span>' +
       '</button>'
     );
   }
@@ -167,11 +167,11 @@
           langHtml +
           '<label class="code-box-opt">' +
             '<input type="checkbox" class="code-opt-flip"' + (st.flip ? ' checked' : '') + '>' +
-            '<span>فلپ افقی فلش‌ها</span>' +
+            '<span>Flip arrows</span>' +
           '</label>' +
           '<label class="code-box-opt">' +
             '<input type="checkbox" class="code-opt-iransans"' + (st.iransans ? ' checked' : '') + '>' +
-            '<span>ایران‌سنس</span>' +
+            '<span>Vazirmatn</span>' +
           '</label>' +
           '<label class="code-box-opt">' +
             '<input type="checkbox" class="code-opt-rtl"' + (st.rtl ? ' checked' : '') + '>' +
@@ -767,11 +767,11 @@
     try {
       await navigator.clipboard.writeText(codeEl.textContent);
       btn.classList.add('is-copied');
-      if (label) label.textContent = 'کپی شد';
+      if (label) label.textContent = 'Copied';
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(function () {
         btn.classList.remove('is-copied');
-        if (label) label.textContent = 'کپی';
+        if (label) label.textContent = 'Copy';
       }, 1400);
     } catch (err) {
       console.warn('Clipboard write failed', err);

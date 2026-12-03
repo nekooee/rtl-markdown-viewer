@@ -212,7 +212,8 @@ $zip = Get-ChildItem $Release -Filter "*.nsis.zip" | Select-Object -First 1
 $updateAsset = if ($zip) { $zip } else { $setup }
 if ($updateAsset -and $sigFile) {
   $signature = (Get-Content -Raw -Encoding UTF8 $sigFile.FullName).Trim()
-  $assetName = $updateAsset.Name
+  # GitHub Releases replaces spaces with dots in asset download URLs.
+  $assetName = ($updateAsset.Name -replace ' ', '.')
   $latest = [ordered]@{
     version = $version
     notes   = "RTL Markdown Viewer $version"

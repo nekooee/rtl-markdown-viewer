@@ -56,7 +56,7 @@
         "https://github.com/nekooee/rtl-markdown-viewer/releases/latest/download/latest.json"
       ],
       "windows": {
-        "installMode": "passive"
+        "installMode": "quiet"
       }
     }
   }

@@ -41,8 +41,7 @@
 
 ## Download
 
-Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)  
-Web preview: [markdown.bitneshan.com](https://markdown.bitneshan.com)
+Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)
 
 Latest installer: [v0.1.1](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.1)
 

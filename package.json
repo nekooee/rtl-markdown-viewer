@@ -2,12 +2,39 @@
   "name": "rtl-markdown-viewer",
   "version": "0.1.0",
   "private": true,
-  "description": "RTL Markdown viewer and editor for Windows",
+  "description": "Open-source RTL Markdown viewer and editor for Windows — Persian (Farsi) and Arabic friendly, live preview, offline, Vazirmatn, Mermaid",
+  "keywords": [
+    "markdown",
+    "markdown-viewer",
+    "markdown-editor",
+    "rtl",
+    "right-to-left",
+    "persian",
+    "farsi",
+    "arabic",
+    "windows",
+    "desktop",
+    "tauri",
+    "rust",
+    "offline",
+    "vazirmatn",
+    "mermaid",
+    "live-preview",
+    "open-source"
+  ],
   "authors": [
     "bitneshan <bitneshan@gmail.com>",
     "nekooee <nekooee@gmail.com>"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/nekooee/rtl-markdown-viewer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nekooee/rtl-markdown-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nekooee/rtl-markdown-viewer/issues"
+  },
   "scripts": {
     "tauri": "tauri",
     "build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1",

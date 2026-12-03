@@ -113,14 +113,15 @@ $fontFace = @"
 "@
 $css = [regex]::Replace($css, '(?s)@font-face\s*\{.*?\}\s*', '')
 $css = $fontFace + $css
-$css = $css -replace 'IRANSans', 'Vazirmatn'
-$css = $css -replace 'is-iransans', 'is-vazirmatn'
+# Case-sensitive: do class rename before font-family rename (PowerShell -replace is case-insensitive by default).
+$css = [regex]::Replace($css, 'is-iransans', 'is-vazirmatn')
+$css = [regex]::Replace($css, 'IRANSans', 'Vazirmatn')
 Set-Content -Path $cssPath -Value $css -Encoding UTF8
 
 $jsPath = Join-Path $Ui "app.js"
 $js = Get-Content -Raw -Encoding UTF8 $jsPath
-$js = $js -replace 'iransans', 'vazirmatn'
-$js = $js -replace 'ایران‌سنس', 'وزیرمتن'
+$js = [regex]::Replace($js, 'iransans', 'vazirmatn')
+$js = [regex]::Replace($js, 'ایران‌سنس', 'وزیرمتن')
 Set-Content -Path $jsPath -Value $js -Encoding UTF8
 
 $htmlPath = Join-Path $Ui "index.html"

@@ -4,6 +4,8 @@
 
 **نمایشگر و ویرایشگر مارک‌داون راست‌به‌چپ (RTL) برای ویندوز** — مناسب متن فارسی (فارسی / Farsi) و عربی، پیش‌نمایش زنده، باز کردن فایل‌های `.md` و `.markdown`، کاملاً آفلاین، با فونت **وزیرمتن (Vazirmatn)** و پشتیبانی از نمودارهای Mermaid.
 
+### بالعربية
+
 هذا برنامج مفتوح المصدر لعرض وتحرير ملفات الماركداون على نظام ويندوز، مُصمَّم خصيصاً للنصوص من اليمين إلى اليسار (RTL). يتيح كتابة وقراءة المحتوى بالعربية والفارسية بسهولة، مع معاينة فورية أثناء الكتابة، والعمل دون الحاجة إلى اتصال بالإنترنت، وخط وزيرمتن، ودعم مخططات Mermaid، وتحديثات اختيارية من GitHub.
 
 </div>
@@ -19,9 +21,12 @@
 [پرداخت](https://www.coffeete.ir/nekooee)
 
 ### حمایت از طریق رمزارز
-تون‌کوین (TON):
+**Support via cryptocurrency**  
+**الدعم عبر العملات المشفّرة**
+
+تون‌کوین (TON) / TON coin:
 <div dir="rtl">
-    <img width="150" height="150" src="assets/ton-address.png" alt="آدرس تون‌کوین">
+    <img width="150" height="150" src="assets/ton-address.png" alt="آدرس تون‌کوین / TON address / عنوان TON">
 </div>
 
 ## Features
@@ -60,6 +65,6 @@ Outputs: `desktop\release\` (installer, `.sig`, `latest.json`).
 
 ## License
 
-Creative Commons Attribution-NonCommercial 4.0 International (**CC BY-NC 4.0**) — same as [PersianCalendarAndNetSpeed](https://github.com/nekooee/PersianCalendarAndNetSpeed).
+Creative Commons Attribution-NonCommercial 4.0 International (**CC BY-NC 4.0**).
 
 See [LICENSE](LICENSE) and https://creativecommons.org/licenses/by-nc/4.0/

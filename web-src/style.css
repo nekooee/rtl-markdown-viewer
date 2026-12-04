@@ -1,57 +1,36 @@
 @font-face {
-  font-family: IRANSans;
-  font-style: normal;
-  font-weight: 900;
-  src: url("fonts/iransans/IRANSansWeb_Black.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: IRANSans;
-  font-style: normal;
-  font-weight: 700;
-  src: url("fonts/iransans/IRANSansWeb_Bold.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: IRANSans;
-  font-style: normal;
-  font-weight: 500;
-  src: url("fonts/iransans/IRANSansWeb_Medium.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: IRANSans;
+  font-family: Vazirmatn;
   font-style: normal;
   font-weight: 400;
-  src: url("fonts/iransans/IRANSansWeb.woff2") format("woff2");
   font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-400-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-400-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-400-normal.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: IRANSans;
+  font-family: Vazirmatn;
   font-style: normal;
-  font-weight: 300;
-  src: url("fonts/iransans/IRANSansWeb_Light.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-500-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-500-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-500-normal.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: IRANSans;
+  font-family: Vazirmatn;
   font-style: normal;
-  font-weight: 200;
-  src: url("fonts/iransans/IRANSansWeb_UltraLight.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-700-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-700-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-700-normal.woff2") format("woff2");
 }
-
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   background: #111;
   color: #eee;
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-weight: 400;
   overflow: hidden;
 }
@@ -306,7 +285,7 @@ body.is-resizing {
   background: #101010;
   color: #f3f3f3;
   caret-color: #fff;
-  font: 400 16px/1.9 IRANSans, Tahoma, Arial, sans-serif;
+  font: 400 16px/1.9 Vazirmatn, Tahoma, Arial, sans-serif;
   direction: rtl;
   text-align: right;
   tab-size: 4;
@@ -317,7 +296,7 @@ body.is-resizing {
   line-height: 1.45;
   margin: 1.4em 0 .6em;
   color: #ff9800;
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-weight: 700;
 }
 
@@ -328,7 +307,7 @@ body.is-resizing {
 #preview strong,
 #preview b {
   color: #ff9800;
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-weight: 700;
 }
 
@@ -399,7 +378,7 @@ body.is-resizing {
   padding: 8px 12px;
   background: #161616;
   border-bottom: 1px solid #2a2a2a;
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-size: 12px;
   color: #b8b8b8;
 }
@@ -441,7 +420,7 @@ body.is-resizing {
   border-radius: 6px;
   background: #1c1c1c;
   color: #cfcfcf;
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-size: 12px;
   cursor: pointer;
 }
@@ -485,9 +464,9 @@ body.is-resizing {
   transform: scaleX(-1);
 }
 
-#preview .code-box.is-iransans pre,
-#preview .code-box.is-iransans code {
-  font-family: IRANSans, Tahoma, Arial, sans-serif;
+#preview .code-box.is-vazirmatn pre,
+#preview .code-box.is-vazirmatn code {
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
 }
 
 #preview .code-box.is-rtl pre {

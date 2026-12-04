@@ -18,7 +18,7 @@
 
 ### Screenshot
 <div dir="rtl">
-  <img src="assets/screenshot.png" alt="RTL Markdown Viewer — live preview and editor">
+  <img src="assets/screenshot.png" alt="RTL Markdown Viewer and Editor — live preview" width="1100">
 </div>
 
 ### پشتیبانی از برنامه

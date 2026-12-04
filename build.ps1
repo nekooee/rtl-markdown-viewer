@@ -78,50 +78,19 @@ foreach ($vf in $vazirFiles) {
   Copy-Item $dest (Join-Path $Ui "fonts\vazirmatn\$($vf.Name)") -Force
 }
 
-Write-Host "==> Rewriting staged CSS/JS for Vazirmatn (desktop only)"
+Write-Host "==> Ensuring staged CSS/JS use Vazirmatn (no Iran Sans)"
 $cssPath = Join-Path $Ui "style.css"
 $css = Get-Content -Raw -Encoding UTF8 $cssPath
-$fontFace = @"
-@font-face {
-  font-family: Vazirmatn;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/vazirmatn/vazirmatn-arabic-400-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-ext-400-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: Vazirmatn;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/vazirmatn/vazirmatn-arabic-500-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-ext-500-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: Vazirmatn;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/vazirmatn/vazirmatn-arabic-700-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-ext-700-normal.woff2") format("woff2"),
-       url("fonts/vazirmatn/vazirmatn-latin-700-normal.woff2") format("woff2");
-}
-
-"@
-$css = [regex]::Replace($css, '(?s)@font-face\s*\{.*?\}\s*', '')
-$css = $fontFace + $css
-# Case-sensitive: do class rename before font-family rename (PowerShell -replace is case-insensitive by default).
+# Legacy renames if an older source snapshot still mentions Iran Sans.
 $css = [regex]::Replace($css, 'is-iransans', 'is-vazirmatn')
 $css = [regex]::Replace($css, 'IRANSans', 'Vazirmatn')
+$css = [regex]::Replace($css, 'fonts/iransans/[^")]+', 'fonts/vazirmatn/vazirmatn-arabic-400-normal.woff2')
 Set-Content -Path $cssPath -Value $css -Encoding UTF8
 
 $jsPath = Join-Path $Ui "app.js"
 $js = Get-Content -Raw -Encoding UTF8 $jsPath
 $js = [regex]::Replace($js, 'iransans', 'vazirmatn')
-$js = [regex]::Replace($js, 'ایران‌سنس', 'وزیرمتن')
+$js = [regex]::Replace($js, 'ایران‌سنس', 'Vazirmatn')
 Set-Content -Path $jsPath -Value $js -Encoding UTF8
 
 $htmlPath = Join-Path $Ui "index.html"

@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# RTL Markdown Viewer
+# RTL Markdown Viewer and Editor
 
 **نمایشگر و ویرایشگر مارک‌داون راست‌به‌چپ (RTL) برای ویندوز** — مناسب متن فارسی (فارسی / Farsi) و عربی، پیش‌نمایش زنده، باز کردن فایل‌های `.md` و `.markdown`، کاملاً آفلاین، با فونت **وزیرمتن (Vazirmatn)** و پشتیبانی از نمودارهای Mermaid.
 

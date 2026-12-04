@@ -160,7 +160,7 @@
 
   function getCodeBoxState(index) {
     if (!codeBoxState[index]) {
-      codeBoxState[index] = { flip: false, iransans: false, rtl: false };
+      codeBoxState[index] = { flip: false, vazirmatn: false, rtl: false };
     }
     return codeBoxState[index];
   }
@@ -217,7 +217,7 @@
     const st = getCodeBoxState(index);
     const classes = ['code-box'];
     if (st.flip && textDir !== 'ltr') classes.push('is-flip-arrows');
-    if (st.iransans) classes.push('is-iransans');
+    if (st.vazirmatn) classes.push('is-vazirmatn');
     if (st.rtl) classes.push('is-rtl');
     const label = (lang || '').trim();
     const langHtml = label
@@ -236,7 +236,7 @@
           langHtml +
           flipOpt +
           '<label class="code-box-opt">' +
-            '<input type="checkbox" class="code-opt-iransans"' + (st.iransans ? ' checked' : '') + '>' +
+            '<input type="checkbox" class="code-opt-vazirmatn"' + (st.vazirmatn ? ' checked' : '') + '>' +
             '<span>Vazirmatn</span>' +
           '</label>' +
           '<label class="code-box-opt">' +
@@ -835,9 +835,9 @@
     if (input.classList.contains('code-opt-flip')) {
       st.flip = on;
       box.classList.toggle('is-flip-arrows', on);
-    } else if (input.classList.contains('code-opt-iransans')) {
-      st.iransans = on;
-      box.classList.toggle('is-iransans', on);
+    } else if (input.classList.contains('code-opt-vazirmatn')) {
+      st.vazirmatn = on;
+      box.classList.toggle('is-vazirmatn', on);
     } else if (input.classList.contains('code-opt-rtl')) {
       st.rtl = on;
       box.classList.toggle('is-rtl', on);

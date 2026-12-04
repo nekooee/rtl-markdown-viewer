@@ -207,7 +207,10 @@ if ($updateAsset -and $sigFile) {
     }
   }
   $latestPath = Join-Path $Release "latest.json"
-  ($latest | ConvertTo-Json -Depth 6) | Set-Content -Path $latestPath -Encoding UTF8
+  # UTF-8 without BOM — Tauri updater / serde_json reject a leading BOM and then
+  # soft-check fails silently on startup.
+  $json = ($latest | ConvertTo-Json -Depth 6)
+  [System.IO.File]::WriteAllText($latestPath, $json, [System.Text.UTF8Encoding]::new($false))
   Write-Host "Wrote $latestPath (asset=$assetName)"
 } else {
   Write-Host "WARN: updater artifacts incomplete; latest.json not written"

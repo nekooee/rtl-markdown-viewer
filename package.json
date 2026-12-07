@@ -2,7 +2,7 @@
   "name": "rtl-markdown-viewer",
   "version": "0.1.4",
   "private": true,
-  "description": "Open-source RTL Markdown viewer and editor for Windows — Persian (Farsi) and Arabic friendly, live preview, offline, Vazirmatn, Mermaid",
+  "description": "Open-source Markdown viewer and editor for Windows — LTR or optional RTL (Persian & Arabic friendly), live preview, offline, Vazirmatn, Mermaid",
   "keywords": [
     "markdown",
     "markdown-viewer",

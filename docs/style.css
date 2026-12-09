@@ -1,0 +1,534 @@
+@font-face {
+  font-family: Vazirmatn;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-400-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-400-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Vazirmatn;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-500-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-500-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Vazirmatn;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/vazirmatn/vazirmatn-arabic-700-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-ext-700-normal.woff2") format("woff2"),
+       url("fonts/vazirmatn/vazirmatn-latin-700-normal.woff2") format("woff2");
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #111;
+  color: #eee;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-weight: 400;
+  overflow: hidden;
+}
+
+/* Thin mobile-like scrollbars (preview + editor) */
+.preview-wrap,
+#editor {
+  scrollbar-width: thin;
+  scrollbar-color: #2c4a6e transparent;
+}
+
+.preview-wrap::-webkit-scrollbar,
+#editor::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.preview-wrap::-webkit-scrollbar-track,
+#editor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.preview-wrap::-webkit-scrollbar-thumb,
+#editor::-webkit-scrollbar-thumb {
+  background: #2c4a6e;
+  border-radius: 999px;
+}
+
+.preview-wrap::-webkit-scrollbar-thumb:hover,
+#editor::-webkit-scrollbar-thumb:hover {
+  background: #3a5f88;
+}
+
+.preview-wrap::-webkit-scrollbar-corner,
+#editor::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  background: #0c0c0c;
+  border-bottom: 1px solid #2c2c2c;
+}
+
+.toolbar-title {
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.dir-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 12px;
+  padding: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1a1a1a, #101010);
+  border: 1px solid #333;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.dir-btn {
+  min-width: 44px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #9a9a9a;
+  font: 600 11px/1 Vazirmatn, Tahoma, Arial, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.dir-btn:hover {
+  color: #e8e8e8;
+}
+
+.dir-btn.is-active {
+  background: linear-gradient(180deg, #3d5f82, #2a4560);
+  color: #f2f8ff;
+  box-shadow: 0 0 0 1px rgba(120, 170, 220, 0.35), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.app.is-ltr .preview-wrap,
+.app.is-ltr #preview,
+.app.is-ltr #editor {
+  direction: ltr;
+  text-align: left;
+}
+
+.app.is-ltr .code-box-bar {
+  direction: ltr;
+}
+
+.app.is-ltr label.code-box-opt:has(.code-opt-flip) {
+  display: none;
+}
+
+.toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #171717;
+  color: #cfcfcf;
+  cursor: pointer;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: #242424;
+  color: #fff;
+}
+
+.toolbar button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.toolbar button.is-active {
+  background: #2a3a4a;
+  border-color: #4a6a88;
+  color: #9fd0ff;
+}
+
+.toolbar button svg {
+  display: block;
+}
+
+.workspace {
+  display: flex;
+  direction: ltr;
+  flex: 1;
+  min-height: 0;
+}
+
+.pane {
+  min-width: 0;
+  height: 100%;
+}
+
+.preview-wrap {
+  flex: 0 0 var(--preview-pct, 50%);
+  width: var(--preview-pct, 50%);
+  direction: rtl;
+  background: #181818;
+  overflow: auto;
+}
+
+.app.hide-left .preview-wrap,
+.app.hide-left .gutter,
+.app.hide-right .editor-wrap,
+.app.hide-right .gutter {
+  display: none;
+}
+
+.app.hide-left .editor-wrap,
+.app.hide-right .preview-wrap {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.gutter {
+  position: relative;
+  flex: 0 0 5px;
+  cursor: col-resize;
+  background: transparent;
+  touch-action: none;
+}
+
+/* Wider hit area for dragging */
+.gutter::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -6px;
+  width: 17px;
+}
+
+/* Visible thin dark-red divider */
+.gutter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #8b1515;
+  pointer-events: none;
+}
+
+.gutter:hover::after,
+body.is-resizing .gutter::after {
+  background: #a81c1c;
+  width: 3px;
+}
+
+body.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+#preview {
+  width: 100%;
+  margin: 0;
+  padding: 32px 36px 80px;
+  line-height: 1.9;
+  direction: rtl;
+  text-align: right;
+}
+
+.editor-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #101010;
+}
+
+#editor {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 28px;
+  background: #101010;
+  color: #f3f3f3;
+  caret-color: #fff;
+  font: 400 16px/1.9 Vazirmatn, Tahoma, Arial, sans-serif;
+  direction: rtl;
+  text-align: right;
+  tab-size: 4;
+}
+
+#preview h1, #preview h2, #preview h3,
+#preview h4, #preview h5, #preview h6 {
+  line-height: 1.45;
+  margin: 1.4em 0 .6em;
+  color: #ff9800;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-weight: 700;
+}
+
+#preview h1 { font-size: 2em; border-bottom: 1px solid #333; padding-bottom: .3em; }
+#preview h2 { font-size: 1.55em; border-bottom: 1px solid #2b2b2b; padding-bottom: .25em; }
+#preview h3 { font-size: 1.3em; }
+
+#preview strong,
+#preview b {
+  color: #ff9800;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-weight: 700;
+}
+
+#preview .dir-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Latin / mixed ASCII sequences stay LTR inside RTL preview */
+#preview .ltr {
+  unicode-bidi: isolate;
+}
+
+#preview p { margin: .8em 0; }
+
+#preview a {
+  color: #8ec8ff;
+  text-decoration: none;
+}
+
+#preview a:hover {
+  color: #b3dbff;
+  text-decoration: underline;
+}
+
+#preview code {
+  direction: ltr;
+  unicode-bidi: plaintext;
+  background: #252525;
+  padding: .12em .38em;
+  border-radius: 5px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: .92em;
+}
+
+#preview .code-box,
+#preview .mermaid-box {
+  margin: 1.1em 0;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  background: #0d0d0d;
+  overflow: hidden;
+}
+
+#preview .mermaid-canvas {
+  padding: 16px;
+  overflow: auto;
+  background: #111;
+}
+
+#preview .mermaid-canvas .mermaid {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  text-align: center;
+}
+
+#preview .mermaid-canvas svg {
+  max-width: 100%;
+  height: auto;
+}
+
+#preview .code-box-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #161616;
+  border-bottom: 1px solid #2a2a2a;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  color: #b8b8b8;
+}
+
+#preview .code-box-lang {
+  margin-inline-end: auto;
+  color: #8a8a8a;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: lowercase;
+  direction: ltr;
+}
+
+#preview .code-box-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+#preview .code-box-opt input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #79b8ff;
+  cursor: pointer;
+}
+
+#preview .code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1c1c1c;
+  color: #cfcfcf;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#preview .code-copy:hover {
+  background: #262626;
+  color: #fff;
+}
+
+#preview .code-copy.is-copied {
+  border-color: #3d6a4a;
+  background: #1a2a20;
+  color: #9fd4a8;
+}
+
+#preview .code-copy svg {
+  display: block;
+}
+
+#preview pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 16px;
+  overflow: auto;
+}
+
+#preview pre code {
+  background: transparent;
+  padding: 0;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+#preview .code-box.is-flip-arrows .code-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+#preview .code-box.is-vazirmatn pre,
+#preview .code-box.is-vazirmatn code {
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+}
+
+#preview .code-box.is-rtl pre {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+#preview .code-box.is-rtl code {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+#preview blockquote {
+  margin: 1em 0;
+  padding: .25em 1em;
+  border-right: 4px solid #555;
+  color: #c7c7c7;
+  background: #202020;
+}
+
+#preview ul, #preview ol {
+  padding-right: 1.6em;
+}
+
+#preview hr {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 2em 0;
+}
+
+#preview .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+#preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  direction: rtl;
+}
+
+#preview th, #preview td {
+  border: 1px solid #3a3a3a;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+#preview th {
+  background: #242424;
+  font-weight: 700;
+  color: #ff9800;
+}
+
+#preview img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  .toolbar-title { font-size: 12px; }
+}

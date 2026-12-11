@@ -250,6 +250,7 @@ async fn soft_check_updates(app: AppHandle, interactive: bool) {
 }
 
 fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
+    let new_file = MenuItem::with_id(app, "file_new", "New Tab", true, Some("CmdOrCtrl+N"))?;
     let open = MenuItem::with_id(app, "file_open", "Open…", true, Some("CmdOrCtrl+O"))?;
     let save = MenuItem::with_id(app, "file_save", "Save", true, Some("CmdOrCtrl+S"))?;
     let save_as =
@@ -260,6 +261,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         "File",
         true,
         &[
+            &new_file,
             &open,
             &save,
             &save_as,
@@ -335,6 +337,23 @@ fn pick_markdown_open(app: AppHandle) -> Option<String> {
 }
 
 #[tauri::command]
+fn pick_markdown_open_many(app: AppHandle) -> Vec<String> {
+    let files = match app
+        .dialog()
+        .file()
+        .add_filter("Markdown", &["md", "markdown"])
+        .blocking_pick_files()
+    {
+        Some(files) => files,
+        None => return Vec::new(),
+    };
+    files
+        .into_iter()
+        .filter_map(file_path_to_string)
+        .collect()
+}
+
+#[tauri::command]
 fn pick_markdown_save(app: AppHandle, default_path: Option<String>) -> Option<String> {
     let mut builder = app
         .dialog()
@@ -393,6 +412,9 @@ pub fn run() {
         })
         .on_menu_event(|app, event| {
             match event.id().as_ref() {
+                "file_new" => {
+                    let _ = app.emit("menu-new", ());
+                }
                 "file_open" => {
                     let _ = app.emit("menu-open", ());
                 }
@@ -433,6 +455,7 @@ pub fn run() {
             write_text_file,
             set_window_title,
             pick_markdown_open,
+            pick_markdown_open_many,
             pick_markdown_save,
             ask_discard,
             show_error

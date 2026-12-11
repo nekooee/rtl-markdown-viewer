@@ -37,10 +37,12 @@
 ## Features
 
 - Live Markdown preview (LTR or RTL — switch anytime)
-- Open / Save / Save As for `.md` and `.markdown`
+- Multi-tab editing (Notepad++-style): one tab per file, `+` for a new blank tab, tabs restored after restart
+- Tab context menu: Close this tab / Close other tabs / Close all
+- Open / Save / Save As for `.md` and `.markdown` (multi-select Open)
 - Windows file association: installer sets `.md` / `.markdown` to open with this app by default
 - Offline Mermaid diagrams
-- English menus (File / Help)
+- English menus (File / Help), including File → New Tab
 - Optional RTL for Persian & Arabic (default RTL; remembered next launch; LTR works fine too)
 - Soft update check: only if GitHub is reachable; fails fast when offline; snooze until a newer version
 - Help → Check for Updates (manual)
@@ -59,7 +61,7 @@ The Windows desktop app still has Open/Save, file association, and offline updat
 
 Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)
 
-Latest installer: [v0.1.4](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.4)
+Latest installer: [v0.1.5](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.5)
 
 ## Build on Windows
 

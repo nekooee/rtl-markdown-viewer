@@ -95,6 +95,147 @@ body {
   white-space: nowrap;
 }
 
+.toolbar-title.is-desktop-hidden {
+  display: none;
+}
+
+/* Desktop document tabs (injected by desktop-bridge.js) */
+.tab-bar {
+  direction: ltr;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 4px 0 6px;
+  background: #101010;
+  border-bottom: 1px solid #2c2c2c;
+  overflow: hidden;
+}
+
+.tab-list {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #2c4a6e transparent;
+}
+
+.tab-list::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tab-list::-webkit-scrollbar-thumb {
+  background: #2c4a6e;
+  border-radius: 999px;
+}
+
+.tab-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  height: 28px;
+  margin-top: 5px;
+  padding: 0 8px 0 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: #9a9a9a;
+  font: 500 12px/1 Vazirmatn, Tahoma, Arial, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  flex: 0 1 auto;
+}
+
+.tab-item:hover {
+  color: #ddd;
+  background: #1a1a1a;
+}
+
+.tab-item.is-active {
+  color: #f2f8ff;
+  background: #1c2836;
+  border-color: #334556;
+  box-shadow: inset 0 -1px 0 #1c2836;
+}
+
+.tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 2px;
+  border-radius: 4px;
+  color: #888;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tab-close:hover {
+  background: #333;
+  color: #fff;
+}
+
+.tab-new {
+  flex-shrink: 0;
+  width: 28px;
+  height: 26px;
+  margin: 4px 4px 0 4px;
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #171717;
+  color: #cfcfcf;
+  font: 600 16px/1 Consolas, monospace;
+  cursor: pointer;
+}
+
+.tab-new:hover {
+  background: #242424;
+  color: #fff;
+}
+
+.tab-ctx {
+  position: fixed;
+  z-index: 10000;
+  min-width: 180px;
+  padding: 4px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #1a1a1a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  direction: ltr;
+}
+
+.tab-ctx button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #ddd;
+  font: 500 12px/1.3 Vazirmatn, Tahoma, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tab-ctx button:hover {
+  background: #2a3a4a;
+  color: #fff;
+}
+
 .dir-switch {
   display: inline-flex;
   align-items: center;

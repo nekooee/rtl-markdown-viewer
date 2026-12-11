@@ -1046,7 +1046,7 @@
   });
 
   editor.addEventListener('keydown', function (e) {
-    if (e.key === 'Tab') {
+    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       clearTimeout(historyTimer);
       pushHistory();
@@ -1058,6 +1058,14 @@
       pushHistory();
     }
   });
+
+  // Desktop bridge resets undo/redo when switching document tabs.
+  window.__mdViewerResetHistory = function () {
+    clearTimeout(historyTimer);
+    history.length = 0;
+    histIndex = -1;
+    pushHistory();
+  };
 
   render();
 })();

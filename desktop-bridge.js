@@ -421,13 +421,9 @@
 
   async function openFiles() {
     try {
-      let paths = await invoke('pick_markdown_open_many');
-      if (!paths || !paths.length) {
-        // fallback for older builds
-        const one = await invoke('pick_markdown_open');
-        if (!one) return;
-        paths = [one];
-      }
+      const paths = await invoke('pick_markdown_open_many');
+      // Cancel / empty selection must not open a second single-file dialog.
+      if (!paths || !paths.length) return;
       for (let i = 0; i < paths.length; i++) {
         await openPathInTab(paths[i]);
       }

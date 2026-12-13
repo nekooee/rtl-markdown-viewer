@@ -61,7 +61,7 @@ The Windows desktop app still has Open/Save, file association, and offline updat
 
 Install from [GitHub Releases](https://github.com/nekooee/rtl-markdown-viewer/releases)
 
-Latest installer: [v0.1.5](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.5)
+Latest installer: [v0.1.6](https://github.com/nekooee/rtl-markdown-viewer/releases/tag/v0.1.6)
 
 ## Build on Windows
 

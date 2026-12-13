@@ -17,6 +17,7 @@
     "allow-write-text-file",
     "allow-set-window-title",
     "allow-pick-markdown-open",
+    "allow-pick-markdown-open-many",
     "allow-pick-markdown-save",
     "allow-ask-discard",
     "allow-show-error"

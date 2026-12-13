@@ -34,6 +34,11 @@ description = "Allow opening a markdown file dialog"
 commands.allow = ["pick_markdown_open"]
 
 [[permission]]
+identifier = "allow-pick-markdown-open-many"
+description = "Allow opening multiple markdown files via dialog"
+commands.allow = ["pick_markdown_open_many"]
+
+[[permission]]
 identifier = "allow-pick-markdown-save"
 description = "Allow saving a markdown file dialog"
 commands.allow = ["pick_markdown_save"]

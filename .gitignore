@@ -23,3 +23,4 @@ TOOLCHAIN.md
 build.local.ps1
 *.local.ps1
 tauri-keys/
+promo/
